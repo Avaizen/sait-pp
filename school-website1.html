@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МКОУ "БАЧАТСКАЯ ОШИ" - Официальный сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2e86ab 0%, #1a5276 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            object-fit: cover;
+        }
+
+        .school-name h1 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .school-name p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            text-align: right;
+        }
+
+        .contact-info p {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a5276;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: block;
+            transition: background 0.3s;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-menu a:hover {
+            background: #2e86ab;
+        }
+
+        .nav-menu li:last-child a {
+            border-right: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://via.placeholder.com/1200x400') no-repeat center center;
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: #c0392b;
+        }
+
+        .btn-secondary {
+            background: #2e86ab;
+        }
+
+        .btn-secondary:hover {
+            background: #1a5276;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 50px 0;
+        }
+
+        .section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: #2e86ab;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2e86ab;
+            padding-bottom: 10px;
+        }
+
+        /* News Grid */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .news-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2e86ab;
+        }
+
+        .news-card h3 {
+            color: #2e86ab;
+            margin-bottom: 10px;
+        }
+
+        .news-date {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        /* Staff Grid */
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .staff-card {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .staff-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid #2e86ab;
+            object-fit: cover;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #2e86ab;
+            outline: none;
+        }
+
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .schedule-table th,
+        .schedule-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        .schedule-table th {
+            background: #2e86ab;
+            color: white;
+        }
+
+        .schedule-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        /* Library Grid */
+        .library-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .book-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            border-color: #2e86ab;
+        }
+
+        .book-card img {
+            width: 120px;
+            height: 160px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a5276;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            border-bottom: 2px solid #2e86ab;
+            padding-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: #2e86ab;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #e74c3c;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            margin: 5% auto;
+            padding: 20px;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+            }
+
+            .nav-menu a {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <img src="images/лого.jpg" alt="Логотип школы">
+                    <div class="school-name">
+                        <h1>МКОУ "БАЧАТСКАЯ ОБЩЕОБРАЗОВАТЕЛЬНАЯ ШКОЛА-ИНТЕРНАТ"</h1>
+                        <p>Официальный сайт образовательного учреждения</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <p>📞 +7 (38452) 3-45-67</p>
+                    <p>📧 bachat-school@mail.ru</p>
+                    <p>📍 п. Бачатский, ул. Школьная, д. 15</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">О школе</a></li>
+                    <li><a href="#news">Новости</a></li>
+                    <li><a href="#staff">Преподаватели</a></li>
+                    <li><a href="#students">Ученикам</a></li>
+                    <li><a href="#parents">Родителям</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Добро пожаловать в Бачатскую школу-интернат</h2>
+                <p>Качественное образование и всестороннее развитие для каждого ребенка</p>
+                <button class="btn" onclick="openModal('loginModal')">Войти в электронный дневник</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content container">
+        <!-- About Section -->
+        <section class="section" id="about">
+            <h2>О нашей школе</h2>
+            <p>МКОУ "Бачатская общеобразовательная школа-интернат" была основана в 1978 году. Мы предоставляем качественное образование детям из малых населенных пунктов Бачатского сельского поселения.</p>
+            <div class="stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin: 30px 0;">
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <h3 style="color: #2e86ab; font-size: 2rem;">285</h3>
+                    <p>Учеников</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <h3 style="color: #2e86ab; font-size: 2rem;">28</h3>
+                    <p>Преподавателей</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+                    <h3 style="color: #2e86ab; font-size: 2rem;">45+</h3>
+                    <p>Лет опыта</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="section" id="news">
+            <h2>Последние новости</h2>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">25.05.2024</div>
+                    <h3>Выпускной вечер 2024</h3>
+                    <p>Торжественное вручение аттестатов выпускникам 11 классов состоится 25 июня.</p>
+                    <button class="btn" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9rem;">Подробнее</button>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">20.05.2024</div>
+                    <h3>Летний лагерь "Радуга"</h3>
+                    <p>С 1 июня начинает работу летний оздоровительный лагерь для учащихся 1-8 классов.</p>
+                    <button class="btn" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9rem;">Подробнее</button>
+                </div>
+                <div class="news-card">
+                    <div class="news-date">15.05.2024</div>
+                    <h3>День открытых дверей</h3>
+                    <p>Приглашаем будущих первоклассников и их родителей на день открытых дверей 30 мая.</p>
+                    <button class="btn" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9rem;">Подробнее</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Staff Section -->
+        <section class="section" id="staff">
+            <h2>Наши преподаватели</h2>
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <img src="images/директор.jpg" alt="Директор">
+                    <h3>Иванова Светлана Петровна</h3>
+                    <p>Директор школы</p>
+                    <p>Высшая квалификационная категория</p>
+                </div>
+                <div class="staff-card">
+                    <img src="images/зам директор.jpg" alt="Завуч">
+                    <h3>Петров Алексей Владимирович</h3>
+                    <p>Заместитель директора по УР</p>
+                    <p>Кандидат педагогических наук</p>
+                </div>
+                <div class="staff-card">
+                    <img src="images/Системный администратор.jpg" alt="Системный администратор">
+                    <h3>Козлов Антон Викторович</h3>
+                    <p>Системный администратор</p>
+                    <p>IT-специалист</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section class="section" id="students">
+            <h2>Ученикам</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <button class="btn" onclick="openModal('scheduleModal')">📅 Расписание</button>
+                <button class="btn" onclick="openModal('homeworkModal')">📚 Домашние задания</button>
+                <button class="btn" onclick="openModal('olympiadModal')">🏆 Олимпиады</button>
+                <button class="btn" onclick="openModal('libraryModal')">📖 Электронная библиотека</button>
+            </div>
+        </section>
+
+        <!-- Parents Section -->
+        <section class="section" id="parents">
+            <h2>Родителям</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <button class="btn" onclick="openModal('admissionModal')">📝 Прием в школу</button>
+                <button class="btn" onclick="openModal('paymentModal')">💳 Оплата питания</button>
+                <button class="btn" onclick="openModal('consultationModal')">👨‍👩‍👧‍👦 Консультации</button>
+                <button class="btn" onclick="openModal('safetyModal')">🛡️ Безопасность</button>
+            </div>
+        </section>
+
+         <!-- Gallery Section -->
+        <section class="section" id="gallery">
+            <h2>Фотогалерея</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Школьные мероприятия">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1498249447509-efc93c6f5c8a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Учебные классы">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541336032412-2048a678540d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Спортивные достижения">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Творческие работы">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Библиотека">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Лаборатория">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacts Section -->
+        <section class="section" id="contacts">
+            <h2>Контактная информация</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                <div>
+                    <h3>Адрес школы</h3>
+                    <p>📌 652723, Кемеровская область, Беловский район, п. Бачатский, ул. Школьная, д. 15</p>
+                    
+                    <h3 style="margin-top: 20px;">Телефоны</h3>
+                    <p>📞 +7 (38452) 3-45-67 - Директор</p>
+                    <p>📞 +7 (38452) 3-45-68 - Учебная часть</p>
+                    <p>📞 +7 (38452) 3-45-69 - Бухгалтерия</p>
+                    
+                    <h3 style="margin-top: 20px;">Email</h3>
+                    <p>📧 bachat-school@mail.ru</p>
+                </div>
+                <div>
+                    <h3>Обратная связь</h3>
+                    <form id="feedbackForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя:</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Сообщение:</label>
+                            <textarea id="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Отправить сообщение</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>О школе</h3>
+                    <ul>
+                        <li><a href="#about">История школы</a></li>
+                        <li><a href="#staff">Педагогический состав</a></li>
+                        <li><a href="#documents">Документы</a></li>
+                        <li><a href="#vacancies">Вакансии</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Образование</h3>
+                    <ul>
+                        <li><a href="#programs">Образовательные программы</a></li>
+                        <li><a href="#schedule">Расписание</a></li>
+                        <li><a href="#gia">ГИА</a></li>
+                        <li><a href="#methodology">Методическая работа</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Ученикам и родителям</h3>
+                    <ul>
+                        <li><a href="#students">Для учащихся</a></li>
+                        <li><a href="#parents">Для родителей</a></li>
+                        <li><a href="#psychologist">Психологическая помощь</a></li>
+                        <li><a href="#nutrition">Питание</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📞 +7 (38452) 3-45-67</p>
+                    <p>📧 bachat-school@mail.ru</p>
+                    <p>📍 п. Бачатский, ул. Школьная, 15</p>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">TG</a>
+                        <a href="#">YT</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 МКОУ "Бачатская общеобразовательная школа-интернат". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Вход в систему</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="login">Логин:</label>
+                    <input type="text" id="login" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="scheduleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('scheduleModal')">&times;</span>
+            <h2>Расписание занятий</h2>
+            <p>Расписание на текущую неделю (с 27.05.2024 по 01.06.2024):</p>
+            
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>Время</th>
+                        <th>Понедельник</th>
+                        <th>Вторник</th>
+                        <th>Среда</th>
+                        <th>Четверг</th>
+                        <th>Пятница</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>8:30-9:15</td>
+                        <td>Математика</td>
+                        <td>Русский язык</td>
+                        <td>Литература</td>
+                        <td>Алгебра</td>
+                        <td>Геометрия</td>
+                    </tr>
+                    <tr>
+                        <td>9:25-10:10</td>
+                        <td>Физика</td>
+                        <td>История</td>
+                        <td>Химия</td>
+                        <td>Биология</td>
+                        <td>География</td>
+                    </tr>
+                    <tr>
+                        <td>10:30-11:15</td>
+                        <td>Английский язык</td>
+                        <td>Информатика</td>
+                        <td>Физкультура</td>
+                        <td>Музыка</td>
+                        <td>ИЗО</td>
+                    </tr>
+                    <tr>
+                        <td>11:35-12:20</td>
+                        <td>Литература</td>
+                        <td>Обществознание</td>
+                        <td>Технология</td>
+                        <td>ОБЖ</td>
+                        <td>Классный час</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="margin-top: 20px;">
+                <button class="btn btn-secondary" onclick="downloadSchedule()">📥 Скачать расписание (PDF)</button>
+            </div>
+        </div>
+    </div>
+
+<div id="libraryModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('libraryModal')">&times;</span>
+        <h2>Электронная библиотека</h2>
+        <p>Доступные для чтения книги:</p>
+        
+        <div class="library-grid">
+            <div class="book-card">
+                <img src="https://cv1.litres.ru/pub/c/cover_415/69440271.jpg" alt="Война и мир">
+                <h3>Война и мир</h3>
+                <p>Л.Н. Толстой</h3>
+                <a href="https://ilibrary.ru/text/11/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+            <div class="book-card">
+                <img src="https://cv5.litres.ru/pub/c/cover_415/69214694.jpg" alt="Преступление и наказание">
+                <h3>Преступление и наказание</h3>
+                <p>Ф.М. Достоевский</p>
+                <a href="https://ilibrary.ru/text/69/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+            <div class="book-card">
+                <img src="https://cdn.eksmo.ru/v2/ITD000000000852699/COVER/cover1__w600.jpg" alt="Евгений Онегин">
+                <h3>Евгений Онегин</h3>
+                <p>А.С. Пушкин</p>
+                <a href="https://ilibrary.ru/text/436/p.2/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+            <div class="book-card">
+                <img src="https://s1.livelib.ru/boocover/1001542960/o/1833/Mikhail_Lermontov__Geroj_nashego_vremeni.jpeg" alt="Герой нашего времени">
+                <h3>Герой нашего времени</h3>
+                <p>М.Ю. Лермонтов</p>
+                <a href="https://ilibrary.ru/text/12/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+            <div class="book-card">
+                <img src="https://cdn.eksmo.ru/v2/ITD000000000287057/COVER/cover1__w600.jpg" alt="Отцы и дети">
+                <h3>Отцы и дети</h3>
+                <p>И.С. Тургенев</p>
+                <a href="https://ilibrary.ru/text/96/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+            <div class="book-card">
+                <img src="https://cv0.litres.ru/pub/c/cover_415/68740913.jpg" alt="Мертвые души">
+                <h3>Мертвые души</h3>
+                <p>Н.В. Гоголь</p>
+                <a href="https://ilibrary.ru/text/78/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+            <div class="book-card">
+                <img src="https://cdn.eksmo.ru/v2/ITD000000000287053/COVER/cover1__w600.jpg" alt="Ревизор">
+                <h3>Ревизор</h3>
+                <p>Н.В. Гоголь</p>
+                <a href="https://ilibrary.ru/text/473/p.1/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+            <div class="book-card">
+                <img src="https://cv6.litres.ru/pub/c/cover_415/69440265.jpg" alt="Капитанская дочка">
+                <h3>Капитанская дочка</h3>
+                <p>А.С. Пушкин</p>
+                <a href="https://ilibrary.ru/text/107/p.1/index.html" target="_blank" class="btn" style="margin-top: 10px;">Читать онлайн</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Остальные модальные окна -->
+    <div id="homeworkModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('homeworkModal')">&times;</span>
+            <h2>Домашние задания</h2>
+            <p>Задания на неделю будут доступны здесь.</p>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Form handling
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Вход выполнен успешно!');
+            closeModal('loginModal');
+        });
+
+        // Download schedule
+        function downloadSchedule() {
+            alert('Расписание скачивается...');
+            // Здесь будет логика скачивания PDF
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
